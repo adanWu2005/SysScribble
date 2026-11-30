@@ -71,7 +71,7 @@ function Composer({ label, submitLabel, autoFocus, error, onSubmit, onCancel }: 
             send();
           }
         }}
-        className="w-full resize-none rounded-md border border-neutral-300 bg-white px-2 py-1.5 text-sm outline-none focus:border-blue-500 dark:border-neutral-600 dark:bg-neutral-900"
+        className="w-full resize-none rounded-md border border-neutral-300 bg-white px-2 py-1.5 text-sm outline-none focus:border-brand-500 dark:border-neutral-600 dark:bg-neutral-900"
       />
       {error ? <p role="alert" className="text-xs text-red-600 dark:text-red-400">{error}</p> : null}
       <div className="flex justify-end gap-1.5">
@@ -84,7 +84,7 @@ function Composer({ label, submitLabel, autoFocus, error, onSubmit, onCancel }: 
           type="button"
           disabled={text.trim() === ''}
           onClick={send}
-          className="rounded-md bg-blue-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-blue-700 disabled:opacity-40"
+          className="rounded-full bg-brand-600 px-3 py-1 text-xs font-medium text-white hover:bg-brand-700 disabled:opacity-40"
         >
           {submitLabel}
         </button>
@@ -178,9 +178,9 @@ export function CommentLayer({
               onOpen(active ? null : thread.id);
             }}
             style={{ left: pin.x, top: pin.y }}
-            className={`pointer-events-auto absolute flex h-7 min-w-7 -translate-x-1/2 -translate-y-full items-center justify-center gap-0.5 rounded-full rounded-bl-none border-2 border-white px-1.5 text-xs font-semibold text-white shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 ${
-              thread.resolved ? 'bg-neutral-400 dark:border-neutral-900' : 'bg-blue-600 dark:border-neutral-900'
-            } ${active ? 'ring-2 ring-blue-300' : ''}`}
+            className={`pointer-events-auto absolute flex h-7 min-w-7 -translate-x-1/2 -translate-y-full items-center justify-center gap-0.5 rounded-full rounded-bl-none border-2 border-white px-1.5 text-xs font-semibold text-white shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500 ${
+              thread.resolved ? 'bg-neutral-400 dark:border-neutral-900' : 'bg-brand-600 dark:border-neutral-900'
+            } ${active ? 'ring-2 ring-brand-300' : ''}`}
           >
             {thread.resolved ? <Check size={13} aria-hidden /> : <MessageSquare size={13} aria-hidden />}
             {thread.messages.length > 1 ? <span>{thread.messages.length}</span> : null}
@@ -193,7 +193,7 @@ export function CommentLayer({
           <span
             aria-hidden
             style={{ left: screenOf(draft).x, top: screenOf(draft).y }}
-            className="absolute flex h-7 w-7 -translate-x-1/2 -translate-y-full items-center justify-center rounded-full rounded-bl-none border-2 border-white bg-blue-600 text-white shadow-md"
+            className="absolute flex h-7 w-7 -translate-x-1/2 -translate-y-full items-center justify-center rounded-full rounded-bl-none border-2 border-white bg-brand-600 text-white shadow-md"
           >
             <MessageSquare size={13} />
           </span>

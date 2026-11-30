@@ -226,7 +226,7 @@ export function ShapeNode({
           lineCap="round"
           lineJoin="round"
           hitStrokeWidth={Math.max(14, shape.strokeWidth)}
-          shadowColor="#2563eb"
+          shadowColor="#2f8550"
           shadowBlur={selected ? 10 : 0}
           shadowOpacity={selected ? 0.9 : 0}
         />

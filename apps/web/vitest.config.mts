@@ -9,6 +9,8 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
       // `server-only` throws outside a React Server Components bundle; stub it for tests.
       'server-only': fileURLToPath(new URL('./test/stubs/server-only.ts', import.meta.url)),
+      // `next/font/google` only works inside Next's build; tests get fixed stand-ins.
+      'next/font/google': fileURLToPath(new URL('./test/stubs/next-font-google.ts', import.meta.url)),
     },
   },
   test: {

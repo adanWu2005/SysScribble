@@ -75,7 +75,7 @@ export function LoginForm({ next, initialMode = 'signin' }: { next: string; init
   return (
     // Keyed by mode so switching between sign in and sign up fades the new form in.
     <div key={mode} className="page-enter flex flex-col gap-4">
-      <h2 className="text-lg font-semibold">{mode === 'signin' ? 'Sign in to your account' : 'Create your account'}</h2>
+      <h1 className="text-3xl font-medium">{mode === 'signin' ? 'Sign in to your account' : 'Create your account'}</h1>
       <form onSubmit={onSubmit} className="flex flex-col gap-3">
         <input
           type="email"
@@ -85,7 +85,7 @@ export function LoginForm({ next, initialMode = 'signin' }: { next: string; init
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Email"
           aria-label="Email"
-          className="rounded-xl border border-neutral-300 bg-transparent px-3 py-2.5 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 dark:border-neutral-700"
+          className="rounded-xl border border-neutral-300 bg-transparent px-3 py-2.5 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 dark:border-neutral-700"
         />
         <input
           type="password"
@@ -96,12 +96,12 @@ export function LoginForm({ next, initialMode = 'signin' }: { next: string; init
           onChange={(e) => setPassword(e.target.value)}
           placeholder="Password"
           aria-label="Password"
-          className="rounded-xl border border-neutral-300 bg-transparent px-3 py-2.5 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 dark:border-neutral-700"
+          className="rounded-xl border border-neutral-300 bg-transparent px-3 py-2.5 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 dark:border-neutral-700"
         />
         <button
           type="submit"
           disabled={pending}
-          className="rounded-xl bg-indigo-600 px-4 py-2.5 font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
+          className="arc-btn py-3 text-base disabled:pointer-events-none disabled:opacity-50"
         >
           {mode === 'signin' ? 'Sign in' : 'Create account'}
         </button>
@@ -119,7 +119,7 @@ export function LoginForm({ next, initialMode = 'signin' }: { next: string; init
         <button
           type="button"
           onClick={() => void signInWithProvider('github')}
-          className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-neutral-300 px-3 py-2.5 text-sm font-medium hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+          className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-neutral-300 px-3 py-2.5 text-sm font-medium transition hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
         >
           <GithubLogo />
           GitHub
@@ -127,7 +127,7 @@ export function LoginForm({ next, initialMode = 'signin' }: { next: string; init
         <button
           type="button"
           onClick={() => void signInWithProvider('google')}
-          className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-neutral-300 px-3 py-2.5 text-sm font-medium hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+          className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-neutral-300 px-3 py-2.5 text-sm font-medium transition hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
         >
           <GoogleLogo />
           Google

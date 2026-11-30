@@ -91,7 +91,7 @@ export function ChaosPanel({ provider, doc, role, canEdit, ghosts, onClose }: Ch
           type="button"
           aria-label="Close"
           onClick={onClose}
-          className="flex h-7 w-7 items-center justify-center rounded-md hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 dark:hover:bg-neutral-800"
+          className="flex h-7 w-7 items-center justify-center rounded-md hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500 dark:hover:bg-neutral-800"
         >
           <X size={16} aria-hidden />
         </button>
@@ -139,13 +139,13 @@ export function ChaosPanel({ provider, doc, role, canEdit, ghosts, onClose }: Ch
         <Sparkline
           summary="Packets per second over the last minute, inbound and outbound"
           lines={[
-            { label: 'in', values: telemetry.history.in, className: 'stroke-blue-500' },
+            { label: 'in', values: telemetry.history.in, className: 'stroke-sky-500' },
             { label: 'out', values: telemetry.history.out, className: 'stroke-emerald-500' },
           ]}
         />
         <p className="flex gap-3 text-[11px] text-neutral-500 dark:text-neutral-400">
           <span className="flex items-center gap-1">
-            <span aria-hidden className="inline-block h-0.5 w-3 bg-blue-500" /> inbound
+            <span aria-hidden className="inline-block h-0.5 w-3 bg-sky-500" /> inbound
           </span>
           <span className="flex items-center gap-1">
             <span aria-hidden className="inline-block h-0.5 w-3 bg-emerald-500" /> outbound
@@ -192,7 +192,7 @@ export function ChaosPanel({ provider, doc, role, canEdit, ghosts, onClose }: Ch
             aria-checked={chaos.offline}
             aria-labelledby="chaos-offline-label"
             onClick={() => provider.setOffline(!chaos.offline)}
-            className={`relative mt-0.5 h-6 w-11 shrink-0 rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 ${
+            className={`relative mt-0.5 h-6 w-11 shrink-0 rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500 ${
               chaos.offline ? 'bg-amber-500' : 'bg-neutral-300 dark:bg-neutral-600'
             }`}
           >
@@ -264,7 +264,7 @@ export function ChaosPanel({ provider, doc, role, canEdit, ghosts, onClose }: Ch
               type="button"
               disabled={!ghosts.canSpawn}
               onClick={addGhost}
-              className="inline-flex items-center gap-1.5 rounded-md border border-neutral-300 px-3 py-1.5 text-sm hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 disabled:opacity-50 dark:border-neutral-600 dark:hover:bg-neutral-800"
+              className="inline-flex items-center gap-1.5 rounded-md border border-neutral-300 px-3 py-1.5 text-sm hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500 disabled:opacity-50 dark:border-neutral-600 dark:hover:bg-neutral-800"
             >
               <Bot size={15} aria-hidden />
               {ghosts.canSpawn ? 'Spawn ghost collaborator' : `Maximum of ${ghosts.max} ghosts`}
@@ -273,7 +273,7 @@ export function ChaosPanel({ provider, doc, role, canEdit, ghosts, onClose }: Ch
               <button
                 type="button"
                 onClick={() => void ghosts.stopAll(removeOnStop)}
-                className="rounded-md border border-neutral-300 px-3 py-1.5 text-sm hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 dark:border-neutral-600 dark:hover:bg-neutral-800"
+                className="rounded-md border border-neutral-300 px-3 py-1.5 text-sm hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500 dark:border-neutral-600 dark:hover:bg-neutral-800"
               >
                 Stop {ghosts.ghosts.length === 1 ? 'ghost' : 'all'}
               </button>

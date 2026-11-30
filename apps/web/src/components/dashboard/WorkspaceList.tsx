@@ -28,7 +28,7 @@ function StarButton({ room, starred, onToggle }: { room: RoomWithRole; starred: 
       aria-pressed={starred}
       aria-label={starred ? `Remove ${room.title} from favorites` : `Add ${room.title} to favorites`}
       onClick={onToggle}
-      className="rounded-md p-1.5 text-neutral-400 hover:bg-neutral-100 hover:text-amber-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 dark:hover:bg-neutral-800"
+      className="rounded-md p-1.5 text-neutral-400 hover:bg-neutral-100 hover:text-amber-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500 dark:hover:bg-neutral-800"
     >
       <Star size={16} aria-hidden className={starred ? 'fill-amber-400 text-amber-400' : ''} />
     </button>
@@ -175,7 +175,7 @@ export function WorkspaceList({ rooms, view, starred, summaries, presence, onTog
             key={room.id}
             className="group relative flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white transition-shadow hover:shadow-md dark:border-neutral-800 dark:bg-neutral-900"
           >
-            <Link href={`/rooms/${room.id}`} className="flex flex-1 flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500">
+            <Link href={`/rooms/${room.id}`} className="flex flex-1 flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500">
               <Thumbnail summary={summary} />
               <span className="flex flex-col gap-2 p-4 pb-3">
                 <span className="truncate pr-8 font-medium">{room.title}</span>

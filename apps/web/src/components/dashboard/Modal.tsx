@@ -47,9 +47,9 @@ export function Modal({ title, description, busy = false, onClose, onSubmit, chi
         aria-modal="true"
         aria-labelledby={headingId}
         onSubmit={onSubmit}
-        className="w-full max-w-md rounded-2xl border border-neutral-200 bg-white p-5 shadow-2xl dark:border-neutral-700 dark:bg-neutral-900"
+        className="w-full max-w-md rounded-3xl border border-neutral-200 bg-white p-6 shadow-2xl dark:border-neutral-700 dark:bg-neutral-900"
       >
-        <h2 id={headingId} className="text-lg font-semibold">
+        <h2 id={headingId} className="text-xl font-medium">
           {title}
         </h2>
         {description ? <p className="mt-1 text-sm text-neutral-500">{description}</p> : null}

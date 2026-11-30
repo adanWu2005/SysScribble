@@ -6,7 +6,7 @@ import type { Box } from '@/lib/whiteboard/geometry';
 
 const DURATION_MS = 1500;
 const PULSES = 3;
-const ACCENT = '#2563eb';
+const ACCENT = '#2f8550';
 
 interface PulseRingProps {
   bounds: Box;

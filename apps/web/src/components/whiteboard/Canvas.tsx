@@ -91,7 +91,7 @@ const MIN_MARQUEE_PX = 3;
 const MIN_DRAG_PX = 5;
 const ZOOM_STEP = 1.25;
 const WHEEL_ZOOM_SPEED = 0.0015;
-const ACCENT = '#2563eb';
+const ACCENT = '#2f8550';
 const GUIDE_COLOR = '#ec4899';
 const MAX_SEARCH_HITS = 8;
 
@@ -948,7 +948,7 @@ export default function Canvas({
       {followUserId !== null && followName !== undefined ? (
         <div
           role="status"
-          className="absolute left-1/2 top-3 z-20 flex -translate-x-1/2 items-center gap-2 rounded-full bg-blue-600 py-1 pl-3 pr-1.5 text-sm text-white shadow-lg"
+          className="absolute left-1/2 top-3 z-20 flex -translate-x-1/2 items-center gap-2 rounded-full bg-brand-600 py-1 pl-3 pr-1.5 text-sm text-white shadow-lg"
         >
           <span>Following {followName}</span>
           <button

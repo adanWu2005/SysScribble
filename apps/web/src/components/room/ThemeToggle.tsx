@@ -20,7 +20,7 @@ export function ThemeToggle({ pref, onChange }: ThemeToggleProps) {
       type="button"
       onClick={() => onChange(next)}
       title={`Theme: ${NAMES[pref]}. Click for ${NAMES[next]}.`}
-      className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-neutral-300 text-neutral-700 transition-colors hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 dark:border-neutral-600 dark:text-neutral-200 dark:hover:bg-neutral-800"
+      className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-neutral-300 text-neutral-700 transition-colors hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500 dark:border-neutral-600 dark:text-neutral-200 dark:hover:bg-neutral-800"
     >
       <Icon size={15} aria-hidden />
       <span className="sr-only">{`Theme: ${NAMES[pref]}. Switch to ${NAMES[next]}.`}</span>

@@ -44,12 +44,12 @@ export function PendingInvites({ invites, onChanged }: PendingInvitesProps) {
   return (
     <section
       aria-labelledby="pending-heading"
-      className="mb-8 rounded-2xl border border-indigo-200 bg-indigo-50 p-4 dark:border-indigo-500/30 dark:bg-indigo-500/10"
+      className="mb-8 rounded-2xl border border-brand-200 bg-brand-50 p-4 dark:border-brand-500/30 dark:bg-brand-500/10"
     >
-      <h2 id="pending-heading" className="mb-3 flex items-center gap-2 text-sm font-semibold text-indigo-900 dark:text-indigo-200">
+      <h2 id="pending-heading" className="mb-3 flex items-center gap-2 text-sm font-semibold text-brand-900 dark:text-brand-200">
         <MailPlus size={16} aria-hidden />
         Pending workspace invitations
-        <span className="rounded-full bg-indigo-600 px-2 py-0.5 text-xs font-semibold text-white">{open.length}</span>
+        <span className="rounded-full bg-brand-600 px-2 py-0.5 text-xs font-semibold text-white">{open.length}</span>
       </h2>
 
       <ul className="flex flex-col gap-2">
@@ -58,7 +58,7 @@ export function PendingInvites({ invites, onChanged }: PendingInvitesProps) {
           return (
             <li
               key={invite.inviteId}
-              className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg bg-white p-3 shadow-sm dark:bg-neutral-900"
+              className="flex flex-wrap items-center gap-x-4 gap-y-2 arc-panel rounded-xl p-3"
             >
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-medium">{invite.roomTitle}</p>
@@ -73,7 +73,7 @@ export function PendingInvites({ invites, onChanged }: PendingInvitesProps) {
                   type="button"
                   disabled={busy !== null}
                   onClick={() => void respond(invite, 'decline')}
-                  className="rounded-md border border-neutral-300 px-3 py-1.5 text-sm text-neutral-700 hover:bg-neutral-100 disabled:opacity-50 dark:border-neutral-600 dark:text-neutral-200 dark:hover:bg-neutral-800"
+                  className="rounded-full border border-neutral-300 px-3 py-1.5 text-sm text-neutral-700 hover:bg-neutral-100 disabled:opacity-50 dark:border-neutral-600 dark:text-neutral-200 dark:hover:bg-neutral-800"
                 >
                   Decline
                   <span className="sr-only"> invitation to {invite.roomTitle}</span>
@@ -82,7 +82,7 @@ export function PendingInvites({ invites, onChanged }: PendingInvitesProps) {
                   type="button"
                   disabled={busy !== null}
                   onClick={() => void respond(invite, 'accept')}
-                  className="rounded-md bg-indigo-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
+                  className="arc-btn px-3 py-1.5 disabled:pointer-events-none disabled:opacity-50"
                 >
                   {working ? 'Working…' : 'Accept'}
                   <span className="sr-only"> invitation to {invite.roomTitle}</span>

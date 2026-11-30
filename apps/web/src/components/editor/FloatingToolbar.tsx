@@ -130,7 +130,7 @@ export function FloatingToolbar({ editor, container, scroller }: FloatingToolbar
             aria-pressed={active}
             title={`${label} (${shortcut})`}
             onClick={() => run(editor)}
-            className={`flex h-8 w-8 items-center justify-center rounded-md transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 ${
+            className={`flex h-8 w-8 items-center justify-center rounded-md transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500 ${
               active
                 ? 'bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900'
                 : 'text-neutral-700 hover:bg-neutral-200 dark:text-neutral-200 dark:hover:bg-neutral-700'

@@ -1,8 +1,8 @@
 import type { RoomRole } from '@wb/shared';
 
 const STYLES: Readonly<Record<RoomRole, string>> = {
-  OWNER: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300',
-  EDITOR: 'bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300',
+  OWNER: 'bg-brand-100 text-brand-700 dark:bg-brand-500/20 dark:text-brand-300',
+  EDITOR: 'bg-sky-100 text-sky-800 dark:bg-sky-500/20 dark:text-sky-300',
   VIEWER: 'bg-slate-200 text-slate-700 dark:bg-slate-500/25 dark:text-slate-300',
 };
 

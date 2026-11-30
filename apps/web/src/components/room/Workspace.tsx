@@ -172,11 +172,16 @@ export function Workspace({ roomId, title, initialRole, userId, displayName }: W
 
   if (terminatedCode !== null) {
     return (
-      <main className="arc-backdrop flex h-screen flex-col items-center justify-center gap-4 p-4 text-center text-white">
-        <p>{TERMINATED_MESSAGES[terminatedCode] ?? 'This session has ended.'}</p>
-        <Link href="/" className="arc-btn">
-          Back to your workspaces
-        </Link>
+      <main className="arc-backdrop flex h-screen items-center justify-center p-4">
+        <div className="arc-panel flex w-full max-w-sm flex-col items-center gap-5 rounded-3xl p-8 text-center">
+          <h1 className="text-2xl font-medium">Session ended</h1>
+          <p role="alert" className="text-neutral-600 dark:text-neutral-400">
+            {TERMINATED_MESSAGES[terminatedCode] ?? 'This session has ended.'}
+          </p>
+          <Link href="/" className="arc-btn">
+            Back to your workspaces
+          </Link>
+        </div>
       </main>
     );
   }
@@ -185,7 +190,7 @@ export function Workspace({ roomId, title, initialRole, userId, displayName }: W
 
   return (
     <div className="arc-backdrop flex h-screen flex-col gap-2 p-2 sm:gap-3 sm:p-3">
-      <header className="flex flex-wrap items-center gap-3 rounded-2xl bg-white px-4 py-2 shadow-lg dark:bg-neutral-900">
+      <header className="arc-panel flex flex-wrap items-center gap-3 rounded-2xl px-4 py-2">
         <Link href="/" className="text-sm text-neutral-500 hover:underline">
           Workspaces
         </Link>
@@ -194,7 +199,7 @@ export function Workspace({ roomId, title, initialRole, userId, displayName }: W
         <button
           type="button"
           onClick={() => setPaletteOpen(true)}
-          className="inline-flex h-8 items-center gap-1.5 rounded-md border border-neutral-300 px-2 text-sm text-neutral-600 transition-colors hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 dark:border-neutral-600 dark:text-neutral-300 dark:hover:bg-neutral-800"
+          className="inline-flex h-8 items-center gap-1.5 rounded-md border border-neutral-300 px-2 text-sm text-neutral-600 transition-colors hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500 dark:border-neutral-600 dark:text-neutral-300 dark:hover:bg-neutral-800"
         >
           <Search size={15} aria-hidden />
           <span className="hidden lg:inline">Commands</span>
@@ -216,7 +221,7 @@ export function Workspace({ roomId, title, initialRole, userId, displayName }: W
           <button
             type="button"
             onClick={() => setHistoryOpen(true)}
-            className="inline-flex h-8 items-center gap-1.5 rounded-md border border-neutral-300 px-2 text-sm text-neutral-700 transition-colors hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 dark:border-neutral-600 dark:text-neutral-200 dark:hover:bg-neutral-800"
+            className="inline-flex h-8 items-center gap-1.5 rounded-md border border-neutral-300 px-2 text-sm text-neutral-700 transition-colors hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500 dark:border-neutral-600 dark:text-neutral-200 dark:hover:bg-neutral-800"
           >
             <History size={15} aria-hidden />
             <span className="hidden lg:inline">History</span>
@@ -251,7 +256,7 @@ export function Workspace({ roomId, title, initialRole, userId, displayName }: W
           ref={main}
           // The notes width is a CSS variable so only one style value changes while dragging.
           style={{ '--notes': `${split * 100}%` } as CSSProperties}
-          className={`flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl bg-white shadow-xl dark:bg-neutral-950 md:flex-row ${dragSplit !== null ? 'select-none' : ''}`}
+          className={`flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.06] dark:bg-neutral-950 dark:ring-white/[0.08] md:flex-row ${dragSplit !== null ? 'select-none' : ''}`}
         >
           {/* Both panes stay mounted. A hidden pane keeps its state, so switching view mode loses nothing. */}
           <section

@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
-import { Bricolage_Grotesque, Inter } from 'next/font/google';
+import { DM_Mono, Instrument_Sans } from 'next/font/google';
 import { headers } from 'next/headers';
 import type { ReactNode } from 'react';
 import { THEME_SCRIPT } from '@/lib/theme/theme';
 import './globals.css';
 
 // Fonts are fetched at build time and served from this origin, so the content policy needs no change.
-const display = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
-const body = Inter({ subsets: ['latin'], variable: '--font-body', display: 'swap' });
+// The landing page's pairing, used app-wide: Instrument Sans for headings and text, DM Mono for code.
+const body = Instrument_Sans({ subsets: ['latin'], axes: ['wdth'], variable: '--font-body', display: 'swap' });
+const mono = DM_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono', display: 'swap' });
 
 // Nonces only work on dynamically rendered pages, because a prerendered page has no request.
 export const dynamic = 'force-dynamic';
@@ -26,7 +27,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
 
   return (
     // The theme class is set by the script before React hydrates, so the two can differ here.
-    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning className={`${display.variable} ${body.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning className={`${body.variable} ${mono.variable}`}>
       <head>
         {/* A constant, with no user input in it: it applies the saved theme before the first paint. */}
         <script nonce={nonce} suppressHydrationWarning>

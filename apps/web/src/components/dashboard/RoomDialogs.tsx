@@ -6,7 +6,7 @@ import { ApiClientError, apiFetch } from '@/lib/fetcher';
 import { Modal } from './Modal';
 
 const cancelClass =
-  'rounded-md px-3 py-2 text-sm text-neutral-600 hover:bg-neutral-100 disabled:opacity-50 dark:text-neutral-300 dark:hover:bg-neutral-800';
+  'rounded-full px-4 py-2 text-sm text-neutral-600 hover:bg-neutral-100 disabled:opacity-50 dark:text-neutral-300 dark:hover:bg-neutral-800';
 
 interface DialogProps {
   room: RoomWithRole;
@@ -54,7 +54,7 @@ export function RenameDialog({ room, onClose, onDone }: DialogProps) {
           <button
             type="submit"
             disabled={pending || title.trim() === ''}
-            className="rounded-md bg-neutral-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-50 dark:bg-neutral-100 dark:text-neutral-900"
+            className="arc-btn px-4 py-2 disabled:pointer-events-none disabled:opacity-50"
           >
             {pending ? 'Saving…' : 'Save'}
           </button>
@@ -67,7 +67,7 @@ export function RenameDialog({ room, onClose, onDone }: DialogProps) {
           value={title}
           onChange={(event) => setTitle(event.target.value)}
           maxLength={ROOM_TITLE_MAX}
-          className="mt-1 h-10 w-full rounded-md border border-neutral-300 bg-transparent px-3 text-sm font-normal outline-none focus:border-blue-500 dark:border-neutral-700"
+          className="mt-1 h-10 w-full rounded-md border border-neutral-300 bg-transparent px-3 text-sm font-normal outline-none focus:border-brand-500 dark:border-neutral-700"
         />
       </label>
       {error ? (
@@ -110,7 +110,7 @@ export function DeleteDialog({ room, onClose, onDone }: DialogProps) {
           <button type="button" onClick={onClose} disabled={pending} className={cancelClass}>
             Cancel
           </button>
-          <button type="submit" disabled={pending} className="rounded-md bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 disabled:opacity-50">
+          <button type="submit" disabled={pending} className="rounded-full bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 disabled:opacity-50">
             {pending ? 'Deleting…' : 'Delete workspace'}
           </button>
         </>

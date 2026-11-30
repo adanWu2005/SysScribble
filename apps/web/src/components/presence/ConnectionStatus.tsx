@@ -54,9 +54,9 @@ export function ConnectionStatus({ status, synced, latency, chaos, open, onToggl
       aria-expanded={open}
       aria-label={`Connection: ${text}. Open the network and concurrency lab.`}
       onClick={onToggle}
-      className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-1 text-xs transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 ${
+      className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-1 text-xs transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500 ${
         open
-          ? 'border-blue-500 bg-blue-50 text-blue-900 dark:bg-blue-950 dark:text-blue-100'
+          ? 'border-brand-500 bg-brand-50 text-brand-900 dark:bg-brand-950 dark:text-brand-100'
           : 'border-transparent text-neutral-600 hover:border-neutral-300 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:border-neutral-600 dark:hover:bg-neutral-800'
       }`}
     >

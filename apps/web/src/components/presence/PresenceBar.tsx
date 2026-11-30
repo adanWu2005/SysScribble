@@ -48,7 +48,7 @@ function Avatar({ name, color, badge, highlighted = false, speaking = false }: A
           speaking
             ? 'ring-[3px] ring-green-500 motion-safe:animate-pulse'
             : highlighted
-              ? 'ring-blue-500'
+              ? 'ring-brand-500'
               : 'ring-white dark:ring-neutral-900'
         }`}
       >
@@ -127,7 +127,7 @@ export function PresenceBar({ roomId, awareness, self, selfRole, followUserId, o
               aria-label={following ? `Stop following ${label}` : `Follow ${label}`}
               title={following ? `Stop following ${label}` : `Follow ${label}`}
               onClick={() => onFollow(following ? null : group.userId)}
-              className="rounded-full transition-transform hover:z-10 hover:-translate-y-0.5 focus-visible:z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500"
+              className="rounded-full transition-transform hover:z-10 hover:-translate-y-0.5 focus-visible:z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500"
             >
               <Avatar
                 name={group.name}

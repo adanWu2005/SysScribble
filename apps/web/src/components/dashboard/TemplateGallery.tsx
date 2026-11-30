@@ -24,7 +24,7 @@ const GALLERY_KEY = 'wb:gallery-collapsed';
 /** A tiny picture of each starting point. Decorative, so hidden from screen readers. */
 function Preview({ id }: { id: RoomTemplateId }) {
   const box = 'fill-neutral-200 dark:fill-neutral-700';
-  const accent = 'fill-blue-300 dark:fill-blue-500/60';
+  const accent = 'fill-brand-300 dark:fill-brand-500/60';
   const note = 'fill-amber-300 dark:fill-amber-400/70';
   return (
     <svg aria-hidden viewBox="0 0 160 80" className="h-20 w-full rounded-md bg-neutral-100 dark:bg-neutral-800">
@@ -39,7 +39,7 @@ function Preview({ id }: { id: RoomTemplateId }) {
       {id === 'rfc' ? (
         <>
           <rect x="10" y="30" width="30" height="20" rx="3" className={accent} />
-          <rect x="58" y="30" width="30" height="20" rx="3" className="fill-violet-300 dark:fill-violet-500/60" />
+          <rect x="58" y="30" width="30" height="20" rx="3" className="fill-sky-300 dark:fill-sky-500/60" />
           <rect x="116" y="12" width="30" height="20" rx="3" className="fill-red-300 dark:fill-red-500/60" />
           <rect x="116" y="48" width="30" height="20" rx="3" className="fill-green-300 dark:fill-green-500/60" />
           <path d="M40 40h18M88 40l14 0 0-18 14 0M102 40l0 18 14 0" className="fill-none stroke-neutral-500" strokeWidth="1.5" />
@@ -59,7 +59,7 @@ function Preview({ id }: { id: RoomTemplateId }) {
         <>
           <rect x="10" y="10" width="44" height="60" rx="4" className="fill-green-200 dark:fill-green-500/30" />
           <rect x="58" y="10" width="44" height="60" rx="4" className="fill-red-200 dark:fill-red-500/30" />
-          <rect x="106" y="10" width="44" height="60" rx="4" className="fill-blue-200 dark:fill-blue-500/30" />
+          <rect x="106" y="10" width="44" height="60" rx="4" className="fill-brand-200 dark:fill-brand-500/30" />
           <rect x="15" y="20" width="34" height="12" rx="2" className={note} />
           <rect x="63" y="20" width="34" height="12" rx="2" className={note} />
           <rect x="111" y="20" width="34" height="12" rx="2" className={note} />
@@ -82,7 +82,7 @@ export function TemplateGallery() {
           type="button"
           aria-expanded={!collapsed}
           onClick={() => saveCollapsed(collapsed ? '0' : '1')}
-          className="flex items-center gap-1.5 text-sm font-semibold text-neutral-700 hover:text-neutral-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 dark:text-neutral-300 dark:hover:text-white"
+          className="flex items-center gap-1.5 text-sm font-semibold text-neutral-700 hover:text-neutral-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500 dark:text-neutral-300 dark:hover:text-white"
         >
           <ChevronDown size={16} aria-hidden className={`transition-transform ${collapsed ? '-rotate-90' : ''}`} />
           Create new workspace
@@ -96,12 +96,12 @@ export function TemplateGallery() {
               <button
                 type="button"
                 onClick={() => setChosen(card)}
-                className="group flex h-full w-full flex-col gap-3 rounded-2xl border border-neutral-200 bg-white p-3 text-left transition hover:border-blue-400 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-blue-500"
+                className="group flex h-full w-full flex-col gap-3 rounded-2xl border border-neutral-200 bg-white p-3 text-left transition hover:-translate-y-0.5 hover:border-brand-400 hover:shadow-md motion-reduce:hover:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-brand-500"
               >
                 <Preview id={card.id} />
                 <span className="flex items-center justify-between gap-2">
                   <span className="text-sm font-medium">{card.name}</span>
-                  <Plus size={15} aria-hidden className="shrink-0 text-neutral-400 group-hover:text-blue-500" />
+                  <Plus size={15} aria-hidden className="shrink-0 text-neutral-400 group-hover:text-brand-500" />
                 </span>
                 <span className="text-xs text-neutral-500">{card.description}</span>
               </button>

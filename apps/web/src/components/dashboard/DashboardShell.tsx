@@ -149,7 +149,7 @@ export function DashboardShell({ user, rooms, usedBytes, invites }: DashboardShe
 
   return (
     <div className="arc-backdrop flex h-screen sm:p-3">
-      <div className="flex min-w-0 flex-1 overflow-hidden bg-neutral-50 shadow-2xl sm:rounded-3xl dark:bg-neutral-950">
+      <div className="flex min-w-0 flex-1 overflow-hidden bg-neutral-50 ring-1 ring-black/[0.06] sm:rounded-3xl dark:bg-neutral-950 dark:ring-white/[0.08]">
       <aside className="hidden shrink-0 md:block">{sidebar}</aside>
 
       {navOpen ? (
@@ -176,7 +176,7 @@ export function DashboardShell({ user, rooms, usedBytes, invites }: DashboardShe
             <PendingInvites invites={invites} onChanged={done} />
             <TemplateGallery />
 
-            <h1 className="mb-4 mt-8 text-xl font-semibold">{TAB_LABELS[tab]}</h1>
+            <h1 className="mb-4 mt-10 text-3xl font-medium">{TAB_LABELS[tab]}</h1>
             <div>
               {shown.length === 0 ? (
                 <p className="rounded-lg border border-dashed border-neutral-300 p-10 text-center text-neutral-500 dark:border-neutral-700">

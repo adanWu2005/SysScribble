@@ -2,6 +2,7 @@
 
 import { USER_MEDIA_BUDGET_BYTES } from '@wb/shared';
 import { FolderOpen, LogOut, Share2, Star, UserRound, type LucideIcon } from 'lucide-react';
+import { Brand } from '@/components/landing/Logo';
 import { ThemeToggle } from '@/components/room/ThemeToggle';
 import { useTheme } from '@/hooks/useTheme';
 import { TABS, TAB_LABELS, formatBytes, usagePercent, type DashboardTab } from '@/lib/dashboard/filter';
@@ -34,11 +35,14 @@ export function Sidebar({ user, tab, counts, usedBytes, onTab }: SidebarProps) {
 
   return (
     <div className="flex h-full w-[260px] flex-col border-r border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900">
+      <div className="px-4 pb-1 pt-5">
+        <Brand />
+      </div>
       <div className="flex items-center gap-3 border-b border-neutral-200 p-4 dark:border-neutral-800">
         {/* Initials only: a remote avatar image would need the content policy opened up. */}
         <span
           aria-hidden
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-sm font-semibold text-white"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-600 text-sm font-semibold text-white"
         >
           {(Array.from(user.name.trim())[0] ?? '?').toUpperCase()}
         </span>
@@ -60,7 +64,7 @@ export function Sidebar({ user, tab, counts, usedBytes, onTab }: SidebarProps) {
                   type="button"
                   aria-current={active ? 'page' : undefined}
                   onClick={() => onTab(id)}
-                  className={`flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-left text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 ${
+                  className={`flex w-full items-center gap-2.5 rounded-full px-3 py-2 text-left text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500 ${
                     active
                       ? 'bg-neutral-900 font-medium text-white dark:bg-neutral-100 dark:text-neutral-900'
                       : 'text-neutral-700 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-800'
@@ -93,13 +97,13 @@ export function Sidebar({ user, tab, counts, usedBytes, onTab }: SidebarProps) {
         >
           <div
             style={{ width: `${percent}%` }}
-            className={`h-full rounded-full ${percent >= 90 ? 'bg-red-500' : percent >= 70 ? 'bg-amber-500' : 'bg-emerald-500'}`}
+            className={`h-full rounded-full ${percent >= 90 ? 'bg-red-500' : percent >= 70 ? 'bg-amber-500' : 'bg-brand-600'}`}
           />
         </div>
         <form action="/auth/signout" method="post" className="mt-4">
           <button
             type="submit"
-            className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm text-neutral-600 hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 dark:text-neutral-400 dark:hover:bg-neutral-800"
+            className="flex w-full items-center gap-2 rounded-full px-3 py-1.5 text-sm text-neutral-600 hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500 dark:text-neutral-400 dark:hover:bg-neutral-800"
           >
             <LogOut size={15} aria-hidden />
             Sign out

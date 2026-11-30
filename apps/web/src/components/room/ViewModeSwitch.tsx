@@ -32,7 +32,7 @@ export function ViewModeSwitch({ mode, onChange }: ViewModeSwitchProps) {
             aria-label={label}
             title={label}
             onClick={() => onChange(value)}
-            className={`flex h-7 items-center gap-1.5 rounded-md px-2 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 ${
+            className={`flex h-7 items-center gap-1.5 rounded-md px-2 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500 ${
               active
                 ? 'bg-white text-neutral-900 shadow-sm dark:bg-neutral-600 dark:text-white'
                 : 'text-neutral-600 hover:text-neutral-900 dark:text-neutral-300 dark:hover:text-white'

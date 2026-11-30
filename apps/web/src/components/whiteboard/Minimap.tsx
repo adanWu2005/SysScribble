@@ -82,7 +82,7 @@ export function Minimap({ shapes, view, size, onNavigate }: MinimapProps) {
         width={visible.width * ratio}
         height={visible.height * ratio}
         fill="rgba(37, 99, 235, 0.08)"
-        stroke="#2563eb"
+        stroke="#2f8550"
         strokeWidth={1.5}
       />
     </svg>

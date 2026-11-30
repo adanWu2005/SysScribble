@@ -76,7 +76,7 @@ export function SplitHandle({ value, container, onDrag, onCommit }: SplitHandleP
       onPointerCancel={endDrag}
       onKeyDown={onKeyDown}
       onDoubleClick={() => onCommit(DEFAULT_PREFS.split)}
-      className="group relative hidden w-1.5 shrink-0 cursor-col-resize touch-none bg-neutral-200 outline-none transition-colors hover:bg-blue-400 focus-visible:bg-blue-500 dark:bg-neutral-800 dark:hover:bg-blue-500 md:block"
+      className="group relative hidden w-1.5 shrink-0 cursor-col-resize touch-none bg-neutral-200 outline-none transition-colors hover:bg-brand-400 focus-visible:bg-brand-500 dark:bg-neutral-800 dark:hover:bg-brand-500 md:block"
     >
       {/* A wider invisible target, because 6px is hard to grab. */}
       <span aria-hidden className="absolute inset-y-0 -left-1.5 -right-1.5" />

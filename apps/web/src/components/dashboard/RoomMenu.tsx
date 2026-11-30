@@ -98,7 +98,7 @@ export function RoomMenu({ title, role, onAction }: RoomMenuProps) {
         aria-controls={at ? menuId : undefined}
         aria-label={`Actions for ${title}`}
         onClick={toggle}
-        className="rounded-md p-1.5 text-neutral-500 hover:bg-neutral-100 hover:text-neutral-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 dark:hover:bg-neutral-800 dark:hover:text-neutral-100"
+        className="rounded-md p-1.5 text-neutral-500 hover:bg-neutral-100 hover:text-neutral-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500 dark:hover:bg-neutral-800 dark:hover:text-neutral-100"
       >
         <MoreHorizontal size={16} aria-hidden />
       </button>

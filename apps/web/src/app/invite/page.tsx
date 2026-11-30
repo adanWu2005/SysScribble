@@ -2,6 +2,7 @@
 
 import { INVITE_TOKEN_REGEX, acceptInviteResponseSchema } from '@wb/shared';
 import Link from 'next/link';
+import { Logo } from '@/components/landing/Logo';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import type { z } from 'zod';
@@ -62,17 +63,29 @@ export default function InvitePage() {
   }, [router]);
 
   return (
-    <main className="arc-backdrop flex min-h-screen flex-col items-center justify-center gap-4 p-4 text-center text-white">
-      {error ? (
-        <>
-          <p role="alert">{error}</p>
-          <Link href="/" className="arc-btn">
-            Back to your workspaces
-          </Link>
-        </>
-      ) : (
-        <p role="status">Accepting your invitation…</p>
-      )}
+    <main className="arc-backdrop flex min-h-screen items-center justify-center p-4">
+      <div className="arc-panel flex w-full max-w-sm flex-col items-center gap-5 rounded-3xl p-8 text-center">
+        <Logo size={36} />
+        {error ? (
+          <>
+            <h1 className="text-2xl font-medium">Invite not accepted</h1>
+            <p role="alert" className="text-neutral-600 dark:text-neutral-400">
+              {error}
+            </p>
+            <Link href="/" className="arc-btn">
+              Back to your workspaces
+            </Link>
+          </>
+        ) : (
+          <>
+            <h1 className="text-2xl font-medium">Joining the room</h1>
+            <p role="status" className="flex items-center gap-2 text-neutral-600 dark:text-neutral-400">
+              <span aria-hidden className="h-2 w-2 animate-pulse rounded-full bg-brand-500" />
+              Accepting your invitation…
+            </p>
+          </>
+        )}
+      </div>
     </main>
   );
 }

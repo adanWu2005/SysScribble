@@ -58,7 +58,7 @@ function VideoGrid({ canPublish, expanded }: { canPublish: boolean; expanded: bo
 }
 
 const buttonClass =
-  'inline-flex h-8 items-center justify-center gap-1.5 rounded-full px-3 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500';
+  'inline-flex h-8 items-center justify-center gap-1.5 rounded-full px-3 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500';
 
 /** Who is in the huddle, each with a ring that lights up while they talk. */
 function Roster() {

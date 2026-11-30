@@ -50,7 +50,7 @@ export function DashboardToolbar({ search, onSearch, searchRef, sort, onSort, vi
           }}
           placeholder="Filter workspaces…"
           aria-label="Filter workspaces"
-          className="h-9 w-full rounded-md border border-neutral-300 bg-transparent pl-9 pr-16 text-sm outline-none focus:border-blue-500 dark:border-neutral-700 [&::-webkit-search-cancel-button]:hidden"
+          className="h-9 w-full rounded-md border border-neutral-300 bg-transparent pl-9 pr-16 text-sm outline-none focus:border-brand-500 dark:border-neutral-700 [&::-webkit-search-cancel-button]:hidden"
         />
         {search !== '' ? (
           <button

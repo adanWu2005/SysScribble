@@ -19,8 +19,8 @@ const ALL_ANCHORS = [
   'bottom-right',
 ];
 const CORNER_ANCHORS = ['top-left', 'top-right', 'bottom-left', 'bottom-right'];
-const ACCENT = '#2563eb';
-const GROUP_COLOR = '#7c3aed';
+const ACCENT = '#2f8550';
+const GROUP_COLOR = '#d97706';
 
 interface SelectionLayerProps {
   selected: readonly Shape[];

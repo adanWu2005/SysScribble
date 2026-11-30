@@ -5,8 +5,31 @@ import { getOwnProfile } from '@/lib/db/profile';
 import { listRoomsForUser } from '@/lib/db/rooms';
 import { sumMediaBytes } from '@/lib/db/usage';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
+import type { Metadata } from 'next';
+import { headers } from 'next/headers';
 
 export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = {
+  title: { absolute: 'SysScribble: live notes and whiteboard for teams' },
+  description:
+    'A document editor beside an infinite whiteboard, where every edit merges in real time and each person joins as Owner, Editor or Viewer.',
+  openGraph: {
+    title: 'SysScribble: live notes and whiteboard for teams',
+    description: 'Notes, canvas and voice huddles in one room, synced in real time.',
+    type: 'website',
+  },
+  twitter: { card: 'summary_large_image' },
+};
+
+/** The proxy's per-request CSP nonce, which the landing page's scripts need to run. */
+async function requestNonce(): Promise<string | undefined> {
+  try {
+    return (await headers()).get('x-nonce') ?? undefined;
+  } catch {
+    return undefined; // outside a request (tests): the page renders, its scripts carry no nonce
+  }
+}
 
 export default async function DashboardPage() {
   const supabase = await createSupabaseServerClient();
@@ -14,7 +37,7 @@ export default async function DashboardPage() {
     data: { user },
   } = await supabase.auth.getUser();
   // Signed-out visitors get the welcome page; signed-in people get their workspaces, at the same URL.
-  if (!user) return <Landing />;
+  if (!user) return <Landing nonce={await requestNonce()} />;
 
   // Only rooms this user belongs to are listed, and only they are counted toward the media total.
   const rooms = await listRoomsForUser(user.id);

@@ -85,7 +85,7 @@ export function TextEditorOverlay({ shape, view, onDone }: TextEditorOverlayProp
           pointerEvents: 'auto',
         }}
         className={`resize-none overflow-hidden border-0 bg-transparent font-sans focus:outline-none ${
-          isText ? 'outline-dashed outline-1 outline-blue-500' : 'ring-2 ring-blue-500'
+          isText ? 'outline-dashed outline-1 outline-brand-500' : 'ring-2 ring-brand-500'
         }`}
       />
     </div>

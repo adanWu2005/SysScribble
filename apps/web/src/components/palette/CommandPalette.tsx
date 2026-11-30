@@ -137,16 +137,16 @@ export function CommandPalette({ commands, searchShapes, onPickShape, onClose }:
                 choose(command);
               }}
               className={`flex cursor-pointer items-center justify-between gap-3 rounded-md px-3 py-2 text-sm ${
-                index === active ? 'bg-blue-600 text-white' : 'text-neutral-800 dark:text-neutral-100'
+                index === active ? 'bg-brand-600 text-white' : 'text-neutral-800 dark:text-neutral-100'
               }`}
             >
               <span className="min-w-0 truncate">{command.title}</span>
               <span className="flex shrink-0 items-center gap-2 text-xs">
-                <span className={index === active ? 'text-blue-100' : 'text-neutral-400'}>{command.section}</span>
+                <span className={index === active ? 'text-brand-100' : 'text-neutral-400'}>{command.section}</span>
                 {command.shortcut ? (
                   <kbd
                     className={`rounded border px-1.5 py-0.5 font-sans ${
-                      index === active ? 'border-blue-300 text-blue-50' : 'border-neutral-300 text-neutral-500 dark:border-neutral-600'
+                      index === active ? 'border-brand-300 text-brand-50' : 'border-neutral-300 text-neutral-500 dark:border-neutral-600'
                     }`}
                   >
                     {command.shortcut}

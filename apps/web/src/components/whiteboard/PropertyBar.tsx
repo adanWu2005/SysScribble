@@ -57,7 +57,7 @@ function Swatches({
           onClick={() => onPick(color)}
           style={{ backgroundColor: color }}
           className={`h-5 w-5 rounded-full border border-neutral-300 dark:border-neutral-600 ${
-            current === color ? 'ring-2 ring-blue-500 ring-offset-1 ring-offset-white dark:ring-offset-neutral-800' : ''
+            current === color ? 'ring-2 ring-brand-500 ring-offset-1 ring-offset-white dark:ring-offset-neutral-800' : ''
           }`}
         />
       ))}
